@@ -1,6 +1,6 @@
 import sys
 from arks.LIBs.pudimlib import seta
-import arks.Kernel.GNU as gg
+from arks.GNU import clear
 import arks.LIBs.pudimlib as p
 from PySide6.QtWidgets import QApplication
 from PySide6.QtUiTools import QUiLoader
