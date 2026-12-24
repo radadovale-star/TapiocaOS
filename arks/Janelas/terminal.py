@@ -1,7 +1,7 @@
 import sys
 from arks.LIBs.pudimlib import seta
-from arks.GNU import help as h, info as i
 import arks.LIBs.pudimlib as p
+import arks.LIBs.cafelib as c
 from PySide6.QtWidgets import QApplication
 from PySide6.QtUiTools import QUiLoader
 from PySide6.QtCore import QFile
@@ -31,21 +31,33 @@ def janela1():
     campo = janela.findChild(QLineEdit, "escrita")
     terminal_write = janela.findChild(QPlainTextEdit, "terminal")
 
+    terminal_write.setReadOnly(True)
+    terminal_write.appendPlainText("Seja bem-vindo ao tapiocaOS\nPara ver os comandos digite (help)")
+    terminal_write.appendPlainText(seta)
     def coiso():
         texto = campo.text()
         terminal_write.appendPlainText(seta + texto)
 
         if texto.strip() == "info":
-            terminal_write.appendPlainText(i.info())
+            terminal_write.appendPlainText(c.info())
 
         elif texto.strip() == "help":
-            terminal_write.appendPlainText(h.help())
+            terminal_write.appendPlainText(c.help())
 
         elif texto.strip() == "exit":
             janela.close()
 
         elif texto.strip() == "clear":
             terminal_write.clear()
+
+        elif texto.startswith("calc "):
+            expressao = texto[5:]
+            resultado = c.calc(expressao)
+            terminal_write.appendPlainText(resultado)
+
+        elif texto.strip() == "calch":
+            terminal_write.appendPlainText(c.calch())
+        
 
 
         campo.clear()
