@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 versao_atual = "Golden Gate 1.5"
 arquivo = "usuario.json"
-seta = "osdev:~$ "
+seta = "tapiocaOS:~$ "
 setaW = "READ-osdev:~$ "
 barra = "=========================================================================================================="
 def espera():

@@ -1,6 +1,7 @@
 import sys
 from arks.LIBs.pudimlib import seta
-
+import arks.Kernel.GNU as gg
+import arks.LIBs.pudimlib as p
 from PySide6.QtWidgets import QApplication
 from PySide6.QtUiTools import QUiLoader
 from PySide6.QtCore import QFile
@@ -25,17 +26,28 @@ def janela1():
         sys.exit(1)
 
     janela.setWindowTitle("Terminal")
-    janela.setFixedSize(800, 600)
+    janela.setFixedSize(820, 535)
 
     campo = janela.findChild(QLineEdit, "escrita")
     terminal_write = janela.findChild(QPlainTextEdit, "terminal")
 
     def coiso():
-        texto = campo.Text()
+        texto = campo.text()
         terminal_write.appendPlainText(seta + texto)
+
+        if texto.strip() == "info":
+            terminal_write.appendPlainText(gg.info())
+
+        elif texto.strip() == "help":
+            terminal_write.appendPlainText(gg.help())
+
+        elif texto.strip() == "clear":
+            terminal_write.clear()
+
+
         campo.clear()
 
-        campo.returnPressed.connect(coiso)
+    campo.returnPressed.connect(coiso)
 
 
     janela.show()
