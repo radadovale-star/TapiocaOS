@@ -1,6 +1,6 @@
 import sys
 from arks.LIBs.pudimlib import seta
-from arks.GNU import clear
+from arks.GNU import help as h, info as i
 import arks.LIBs.pudimlib as p
 from PySide6.QtWidgets import QApplication
 from PySide6.QtUiTools import QUiLoader
@@ -36,10 +36,13 @@ def janela1():
         terminal_write.appendPlainText(seta + texto)
 
         if texto.strip() == "info":
-            terminal_write.appendPlainText(gg.info())
+            terminal_write.appendPlainText(i.info())
 
         elif texto.strip() == "help":
-            terminal_write.appendPlainText(gg.help())
+            terminal_write.appendPlainText(h.help())
+
+        elif texto.strip() == "exit":
+            janela.close()
 
         elif texto.strip() == "clear":
             terminal_write.clear()
